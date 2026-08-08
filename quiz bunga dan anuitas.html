@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interaktif Matematika Keuangan SMA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter & Math Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white/10 p-2.5 rounded-xl backdrop-blur-md border border-white/20">
+                    <svg class="w-7 h-7 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Quiz Matematika Keuangan SMA</h1>
+                    <p class="text-xs text-blue-200">Bunga Tunggal, Majemuk, Anuitas & Tabel Angsuran</p>
+                </div>
+            </div>
+            
+            <!-- Progress Bar & Score -->
+            <div class="flex items-center space-x-6 bg-white/10 px-4 py-2 rounded-xl backdrop-blur-md border border-white/10">
+                <div class="text-right">
+                    <div class="text-xs text-blue-200 uppercase font-semibold">Skor Total</div>
+                    <div class="text-xl font-black text-yellow-300" id="totalScore">0 / 48</div>
+                </div>
+                <div class="h-8 w-px bg-white/20"></div>
+                <div>
+                    <button onclick="openRumusModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1.5 rounded-lg text-xs shadow flex items-center transition">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        Ringkasan Rumus
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- Navigation Tabs -->
+        <div class="flex overflow-x-auto gap-2 pb-3 mb-6 no-scrollbar border-b border-slate-200" id="tabsNav">
+            <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active border-b-2 border-brand-600 text-brand-600 font-bold px-4 py-2 rounded-t-lg bg-white shadow-sm whitespace-nowrap flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 text-xs flex items-center justify-center font-bold">1</span>
+                Kasus 1: Bunga Tunggal
+            </button>
+            <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn border-b-2 border-transparent text-slate-500 font-medium px-4 py-2 rounded-t-lg hover:text-slate-800 hover:bg-slate-100 whitespace-nowrap flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold">2</span>
+                Kasus 2: Bunga Majemuk
+            </button>
+            <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn border-b-2 border-transparent text-slate-500 font-medium px-4 py-2 rounded-t-lg hover:text-slate-800 hover:bg-slate-100 whitespace-nowrap flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold">3</span>
+                Kasus 3: Anuitas Pinjaman Usaha
+            </button>
+            <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn border-b-2 border-transparent text-slate-500 font-medium px-4 py-2 rounded-t-lg hover:text-slate-800 hover:bg-slate-100 whitespace-nowrap flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold">4</span>
+                Kasus 4: Anuitas Kredit Motor
+            </button>
+            <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn border-b-2 border-transparent text-slate-500 font-medium px-4 py-2 rounded-t-lg hover:text-slate-800 hover:bg-slate-100 whitespace-nowrap flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold">5</span>
+                Kasus 5: Tantangan Anuitas
+            </button>
+        </div>
+
+        <!-- Instructions Box -->
+        <div class="bg-blue-50 border-l-4 border-brand-600 p-4 rounded-r-xl mb-6 shadow-sm flex items-start gap-3">
+            <svg class="w-6 h-6 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="text-sm text-slate-700">
+                <span class="font-bold text-slate-900">Petunjuk Pengisian:</span> Isilah sel-sel tabel yang kosong (<span class="bg-amber-100 text-amber-800 font-semibold px-1.5 py-0.5 rounded">berwarna kuning/titik-titik</span>). Masukkan angka tanpa simbol Rp atau titik/koma (contoh: untuk <span class="font-mono">Rp 1.500.000</span> ketik <span class="font-mono">1500000</span>). Setelah selesai, klik tombol <strong>"Cek Jawaban Kasus Ini"</strong>.
+            </div>
+        </div>
+
+        <!-- ================= KASUS 1: BUNGA TUNGGAL ================= -->
+        <section id="kasus-1" class="tab-content bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-2">
+                <div>
+                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-2.5 py-1 rounded-md">Kasus 1</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">Tabel Perhitungan Bunga Tunggal</h2>
+                    <p class="text-sm text-slate-500">Lengkapi data tabungan & pinjaman berbasis bunga tunggal berikut.</p>
+                </div>
+                <div class="text-right">
+                    <span id="score-k1" class="text-sm font-semibold text-slate-600">Terjawab: <span class="text-brand-600">0/8</span></span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm mb-6">
+                <table class="w-full text-sm text-left text-slate-700">
+                    <thead class="text-xs uppercase bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                        <tr>
+                            <th scope="col" class="px-4 py-3 text-center">No</th>
+                            <th scope="col" class="px-4 py-3">Modal Awal ($M_0$)</th>
+                            <th scope="col" class="px-4 py-3 text-center">Suku Bunga / Thn ($i$)</th>
+                            <th scope="col" class="px-4 py-3 text-center">Jangka Waktu ($t$)</th>
+                            <th scope="col" class="px-4 py-3">Besar Bunga ($B$)</th>
+                            <th scope="col" class="px-4 py-3">Total Akhir ($M_t$)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <!-- Baris 1 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-semibold">1</td>
+                            <td class="px-4 py-3 font-medium">Rp 5.000.000</td>
+                            <td class="px-4 py-3 text-center">10%</td>
+                            <td class="px-4 py-3 text-center">3 Tahun</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k1_b1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="1500000">
+                                <div id="k1_b1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k1_mt1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="6500000">
+                                <div id="k1_mt1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Baris 2 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-semibold">2</td>
+                            <td class="px-4 py-3 font-medium">Rp 8.000.000</td>
+                            <td class="px-4 py-3 text-center">6%</td>
+                            <td class="px-4 py-3 text-center">5 Tahun</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k1_b2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="2400000">
+                                <div id="k1_b2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k1_mt2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="10400000">
+                                <div id="k1_mt2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Baris 3 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-semibold">3</td>
+                            <td class="px-4 py-3 font-medium">Rp 12.000.000</td>
+                            <td class="px-4 py-3 text-center">5%</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="text" id="k1_t3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-20 text-center font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="3"> <span class="text-xs text-slate-500">Thn</span>
+                                <div id="k1_t3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3 font-medium">Rp 1.800.000</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k1_mt3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="13800000">
+                                <div id="k1_mt3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Baris 4 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-semibold">4</td>
+                            <td class="px-4 py-3 font-medium">Rp 15.000.000</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="text" id="k1_i4" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-16 text-center font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="8"> %
+                                <div id="k1_i4_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3 text-center">2 Tahun</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k1_b4" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="2400000">
+                                <div id="k1_b4_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3 font-medium text-slate-900">Rp 17.400.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="checkKasus1()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Cek Jawaban Kasus 1
+                </button>
+                <button onclick="togglePembahasan('pembahasan-1')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl transition text-sm flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Lihat Pembahasan
+                </button>
+            </div>
+
+            <!-- Pembahasan Box -->
+            <div id="pembahasan-1" class="hidden mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-3">
+                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-600"></span> Pembahasan Kasus 1 (Bunga Tunggal):
+                </h4>
+                <p>Rumus Utama: $B = M_0 \times i \times t$ dan $M_t = M_0 + B$</p>
+                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                    <li><strong>Baris 1:</strong> $B = 5.000.000 \times 10\% \times 3 = 1.500.000$. Total $M_3 = 5.000.000 + 1.500.000 = 6.500.000$.</li>
+                    <li><strong>Baris 2:</strong> $B = 8.000.000 \times 6\% \times 5 = 2.400.000$. Total $M_5 = 8.000.000 + 2.400.000 = 10.400.000$.</li>
+                    <li><strong>Baris 3:</strong> $t = B / (M_0 \times i) = 1.800.000 / (12.000.000 \times 0,05) = 3\text{ Tahun}$. $M_3 = 12.000.000 + 1.800.000 = 13.800.000$.</li>
+                    <li><strong>Baris 4:</strong> $B = M_t - M_0 = 17.400.000 - 15.000.000 = 2.400.000$. $i = 2.400.000 / (15.000.000 \times 2) = 0,08 = 8\%$.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= KASUS 2: BUNGA MAJEMUK ================= -->
+        <section id="kasus-2" class="tab-content hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-2">
+                <div>
+                    <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider bg-emerald-50 px-2.5 py-1 rounded-md">Kasus 2</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">Tabel Pertumbuhan Bunga Majemuk</h2>
+                    <p class="text-sm text-slate-500">Investasi awal $M_0 = \text{Rp } 10.000.000$ dengan suku bunga majemuk $10\%$ per tahun selama 4 tahun.</p>
+                </div>
+                <div class="text-right">
+                    <span id="score-k2" class="text-sm font-semibold text-slate-600">Terjawab: <span class="text-emerald-600">0/11</span></span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm mb-6">
+                <table class="w-full text-sm text-left text-slate-700">
+                    <thead class="text-xs uppercase bg-emerald-50 text-emerald-900 font-bold border-b border-emerald-200">
+                        <tr>
+                            <th scope="col" class="px-4 py-3 text-center">Tahun Ke-($n$)</th>
+                            <th scope="col" class="px-4 py-3">Saldo Awal Periode ($M_{n-1}$)</th>
+                            <th scope="col" class="px-4 py-3">Bunga Majemuk ($B_n = 10\% \times M_{n-1}$)</th>
+                            <th scope="col" class="px-4 py-3">Saldo Akhir Periode ($M_n$)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <!-- Tahun 1 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">1</td>
+                            <td class="px-4 py-3 font-medium">Rp 10.000.000</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_b1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="1000000">
+                                <div id="k2_b1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_m1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="11000000">
+                                <div id="k2_m1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Tahun 2 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">2</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_m1_awal" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="11000000">
+                                <div id="k2_m1_awal_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_b2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="1100000">
+                                <div id="k2_b2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_m2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="12100000">
+                                <div id="k2_m2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Tahun 3 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">3</td>
+                            <td class="px-4 py-3 font-medium">Rp 12.100.000</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_b3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="1210000">
+                                <div id="k2_b3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_m3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="13310000">
+                                <div id="k2_m3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Tahun 4 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">4</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_m3_awal" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="13310000">
+                                <div id="k2_m3_awal_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_b4" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="1331000">
+                                <div id="k2_b4_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k2_m4" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="14641000">
+                                <div id="k2_m4_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="checkKasus2()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Cek Jawaban Kasus 2
+                </button>
+                <button onclick="togglePembahasan('pembahasan-2')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl transition text-sm flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Lihat Pembahasan
+                </button>
+            </div>
+
+            <div id="pembahasan-2" class="hidden mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-3">
+                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Pembahasan Kasus 2 (Bunga Majemuk):
+                </h4>
+                <p>Pada Bunga Majemuk, bunga dihitung dari Saldo Awal periode berjalan ($M_{n-1}$), bukan modal awal awal!</p>
+                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                    <li><strong>Thn 1:</strong> $B_1 = 10\% \times 10.000.000 = 1.000.000$. Saldo Akhir $M_1 = 10.000.000 + 1.000.000 = 11.000.000$.</li>
+                    <li><strong>Thn 2:</strong> Saldo Awal = $11.000.000$. $B_2 = 10\% \times 11.000.000 = 1.100.000$. $M_2 = 12.100.000$.</li>
+                    <li><strong>Thn 3:</strong> $B_3 = 10\% \times 12.100.000 = 1.210.000$. $M_3 = 12.100.000 + 1.210.000 = 13.310.000$.</li>
+                    <li><strong>Thn 4:</strong> Saldo Awal = $13.310.000$. $B_4 = 10\% \times 13.310.000 = 1.331.000$. $M_4 = 14.641.000$.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= KASUS 3: ANUITAS PELUNASAN PINJAMAN USAHA ================= -->
+        <section id="kasus-3" class="tab-content hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-2">
+                <div>
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-2.5 py-1 rounded-md">Kasus 3</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">Tabel Amortisasi Anuitas Pinjaman Usaha</h2>
+                    <p class="text-sm text-slate-500">Pinjaman $M = \text{Rp } 20.000.000$, Bunga $i = 2\%$ per bulan, Anuitas tetap $A = \text{Rp } 5.252.000$ / bulan.</p>
+                </div>
+                <div class="text-right">
+                    <span id="score-k3" class="text-sm font-semibold text-slate-600">Terjawab: <span class="text-indigo-600">0/12</span></span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm mb-6">
+                <table class="w-full text-sm text-left text-slate-700">
+                    <thead class="text-xs uppercase bg-indigo-50 text-indigo-900 font-bold border-b border-indigo-200">
+                        <tr>
+                            <th scope="col" class="px-3 py-3 text-center">Bulan Ke</th>
+                            <th scope="col" class="px-3 py-3">Sisa Pinjaman Awal ($S_{n-1}$)</th>
+                            <th scope="col" class="px-3 py-3">Anuitas ($A$)</th>
+                            <th scope="col" class="px-3 py-3">Bunga ($b_n = 2\% \times S_{n-1}$)</th>
+                            <th scope="col" class="px-3 py-3">Angsuran Pokok ($a_n = A - b_n$)</th>
+                            <th scope="col" class="px-3 py-3">Sisa Pinjaman Akhir ($S_n$)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <!-- Bulan 1 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-3 py-3 text-center font-bold">1</td>
+                            <td class="px-3 py-3 font-medium">Rp 20.000.000</td>
+                            <td class="px-3 py-3 font-medium">Rp 5.252.000</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_b1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="400000">
+                                <div id="k3_b1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_a1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="4852000">
+                                <div id="k3_a1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_s1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="15148000">
+                                <div id="k3_s1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Bulan 2 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-3 py-3 text-center font-bold">2</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_s1_awal" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="15148000">
+                                <div id="k3_s1_awal_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3 font-medium">Rp 5.252.000</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_b2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="302960">
+                                <div id="k3_b2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_a2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="4949040">
+                                <div id="k3_a2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_s2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="10198960">
+                                <div id="k3_s2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Bulan 3 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-3 py-3 text-center font-bold">3</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_s2_awal" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="10198960">
+                                <div id="k3_s2_awal_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3 font-medium">Rp 5.252.000</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_b3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="203979">
+                                <div id="k3_b3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_a3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="5048021">
+                                <div id="k3_a3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3 font-medium">Rp 5.150.939</td>
+                        </tr>
+                        <!-- Bulan 4 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-3 py-3 text-center font-bold">4</td>
+                            <td class="px-3 py-3 font-medium">Rp 5.150.939</td>
+                            <td class="px-3 py-3 font-medium">Rp 5.253.958*</td>
+                            <td class="px-3 py-3 font-medium">Rp 103.019</td>
+                            <td class="px-3 py-3 font-medium">Rp 5.150.939</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k3_s4" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="0">
+                                <div id="k3_s4_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 italic mb-4">*Catatan: Anuitas bulan terakhir disesuaikan agar sisa pinjaman tepat Rp 0.</p>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="checkKasus3()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Cek Jawaban Kasus 3
+                </button>
+                <button onclick="togglePembahasan('pembahasan-3')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl transition text-sm flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Lihat Pembahasan
+                </button>
+            </div>
+
+            <div id="pembahasan-3" class="hidden mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-3">
+                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Pembahasan Kasus 3 (Anuitas):
+                </h4>
+                <p>Anuitas ($A$) terdiri dari dua komponen: Bunga ($b_n$) dan Angsuran Pokok ($a_n$). Maka $A = a_n + b_n \Rightarrow a_n = A - b_n$.</p>
+                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                    <li><strong>Bulan 1:</strong> $b_1 = 2\% \times 20.000.000 = 400.000$. Angsuran $a_1 = 5.252.000 - 400.000 = 4.852.000$. Sisa $S_1 = 20.000.000 - 4.852.000 = 15.148.000$.</li>
+                    <li><strong>Bulan 2:</strong> Sisa awal = $15.148.000$. $b_2 = 2\% \times 15.148.000 = 302.960$. $a_2 = 5.252.000 - 302.960 = 4.949.040$. $S_2 = 15.148.000 - 4.949.040 = 10.198.960$.</li>
+                    <li><strong>Bulan 3:</strong> Sisa awal = $10.198.960$. $b_3 = 2\% \times 10.198.960 = 203.979$. $a_3 = 5.252.000 - 203.979 = 5.048.021$.</li>
+                    <li><strong>Bulan 4:</strong> Setelah angsuran terakhir dibayarkan penuh, Sisa Pinjaman Akhir menjadi $0$.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= KASUS 4: KREDIT MOTOR (ANUITAS) ================= -->
+        <section id="kasus-4" class="tab-content hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-2">
+                <div>
+                    <span class="text-xs font-bold text-purple-600 uppercase tracking-wider bg-purple-50 px-2.5 py-1 rounded-md">Kasus 4</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">Tabel Pembiayaan Sepeda Motor</h2>
+                    <p class="text-sm text-slate-500">Harga Pinjaman $M = \text{Rp } 12.000.000$, Bunga $i = 1\%$ per bulan, Anuitas $A = \text{Rp } 4.080.266$.</p>
+                </div>
+                <div class="text-right">
+                    <span id="score-k4" class="text-sm font-semibold text-slate-600">Terjawab: <span class="text-purple-600">0/11</span></span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm mb-6">
+                <table class="w-full text-sm text-left text-slate-700">
+                    <thead class="text-xs uppercase bg-purple-50 text-purple-900 font-bold border-b border-purple-200">
+                        <tr>
+                            <th scope="col" class="px-3 py-3 text-center">Bulan</th>
+                            <th scope="col" class="px-3 py-3">Sisa Awal ($S_{n-1}$)</th>
+                            <th scope="col" class="px-3 py-3">Anuitas ($A$)</th>
+                            <th scope="col" class="px-3 py-3">Bunga ($b_n = 1\% \times S_{n-1}$)</th>
+                            <th scope="col" class="px-3 py-3">Angsuran Pokok ($a_n$)</th>
+                            <th scope="col" class="px-3 py-3">Sisa Akhir ($S_n$)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <!-- Bulan 1 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-3 py-3 text-center font-bold">1</td>
+                            <td class="px-3 py-3 font-medium">Rp 12.000.000</td>
+                            <td class="px-3 py-3 font-medium">Rp 4.080.266</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_b1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="120000">
+                                <div id="k4_b1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_a1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="3960266">
+                                <div id="k4_a1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_s1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="8039734">
+                                <div id="k4_s1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Bulan 2 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-3 py-3 text-center font-bold">2</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_s1_awal" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="8039734">
+                                <div id="k4_s1_awal_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3 font-medium">Rp 4.080.266</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_b2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="80397">
+                                <div id="k4_b2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_a2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="3999869">
+                                <div id="k4_a2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_s2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="4039865">
+                                <div id="k4_s2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Bulan 3 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-3 py-3 text-center font-bold">3</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_s2_awal" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="4039865">
+                                <div id="k4_s2_awal_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3 font-medium">Rp 4.080.264</td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_b3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="40399">
+                                <div id="k4_b3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_a3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="4039865">
+                                <div id="k4_a3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <input type="text" id="k4_s3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-32 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="0">
+                                <div id="k4_s3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="checkKasus4()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Cek Jawaban Kasus 4
+                </button>
+                <button onclick="togglePembahasan('pembahasan-4')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl transition text-sm flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Lihat Pembahasan
+                </button>
+            </div>
+
+            <div id="pembahasan-4" class="hidden mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-3">
+                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-600"></span> Pembahasan Kasus 4 (Kredit Motor):
+                </h4>
+                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                    <li><strong>Bulan 1:</strong> $b_1 = 1\% \times 12.000.000 = 120.000$. $a_1 = 4.080.266 - 120.000 = 3.960.266$. Sisa $S_1 = 12.000.000 - 3.960.266 = 8.039.734$.</li>
+                    <li><strong>Bulan 2:</strong> Sisa Awal = $8.039.734$. $b_2 = 1\% \times 8.039.734 = 80.397$. $a_2 = 4.080.266 - 80.397 = 3.999.869$. $S_2 = 8.039.734 - 3.999.869 = 4.039.865$.</li>
+                    <li><strong>Bulan 3:</strong> Sisa Awal = $4.039.865$. $b_3 = 1\% \times 4.039.865 = 40.399$. $a_3 = 4.039.865$. Sisa Akhir $S_3 = 0$.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= KASUS 5: TANTANGAN HUBUNGAN ANUITAS & ANGSURAN ================= -->
+        <section id="kasus-5" class="tab-content hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-2">
+                <div>
+                    <span class="text-xs font-bold text-amber-600 uppercase tracking-wider bg-amber-50 px-2.5 py-1 rounded-md">Kasus 5</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">Tantangan Hubungan Rumus Anuitas & Angsuran</h2>
+                    <p class="text-sm text-slate-500">Uji pemahaman mendalam tentang hubungan $A = a_n + b_n$ dan $a_n = a_1 (1+i)^{n-1}$.</p>
+                </div>
+                <div class="text-right">
+                    <span id="score-k5" class="text-sm font-semibold text-slate-600">Terjawab: <span class="text-amber-600">0/6</span></span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm mb-6">
+                <table class="w-full text-sm text-left text-slate-700">
+                    <thead class="text-xs uppercase bg-amber-50 text-amber-900 font-bold border-b border-amber-200">
+                        <tr>
+                            <th scope="col" class="px-4 py-3 text-center">No</th>
+                            <th scope="col" class="px-4 py-3">Komponen Diketahui</th>
+                            <th scope="col" class="px-4 py-3">Soal / Yang Dicari</th>
+                            <th scope="col" class="px-4 py-3">Jawaban Kamu</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <!-- Soal 1 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">1</td>
+                            <td class="px-4 py-3 font-medium">Anuitas $A = \text{Rp } 1.500.000$, Bunga $b_1 = \text{Rp } 300.000$</td>
+                            <td class="px-4 py-3 text-slate-800">Berapakah besar <strong>Angsuran Pertama ($a_1$)</strong>?</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k5_q1" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="1200000">
+                                <div id="k5_q1_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Soal 2 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">2</td>
+                            <td class="px-4 py-3 font-medium">Angsuran ke-1 $a_1 = \text{Rp } 1.000.000$, Bunga $i = 5\%$ / bulan</td>
+                            <td class="px-4 py-3 text-slate-800">Berapakah besar <strong>Angsuran ke-2 ($a_2$)</strong>?</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k5_q2" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="1050000">
+                                <div id="k5_q2_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Soal 3 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">3</td>
+                            <td class="px-4 py-3 font-medium">Angsuran ke-2 $a_2 = \text{Rp } 1.050.000$, Bunga $i = 5\%$ / bulan</td>
+                            <td class="px-4 py-3 text-slate-800">Berapakah besar <strong>Angsuran ke-3 ($a_3$)</strong>?</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k5_q3" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="1102500">
+                                <div id="k5_q3_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Soal 4 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">4</td>
+                            <td class="px-4 py-3 font-medium">Sisa Pinjaman Awal $S_0 = \text{Rp } 10.000.000$, Bunga $i = 3\%$</td>
+                            <td class="px-4 py-3 text-slate-800">Berapakah besar <strong>Bunga Pertama ($b_1$)</strong>?</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k5_q4" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="300000">
+                                <div id="k5_q4_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Soal 5 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">5</td>
+                            <td class="px-4 py-3 font-medium">Bunga $b_1 = \text{Rp } 300.000$, Anuitas $A = \text{Rp } 1.800.000$</td>
+                            <td class="px-4 py-3 text-slate-800">Berapakah <strong>Angsuran Pertama ($a_1$)</strong>?</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k5_q5" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="1500000">
+                                <div id="k5_q5_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                        <!-- Soal 6 -->
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 text-center font-bold">6</td>
+                            <td class="px-4 py-3 font-medium">Sisa Awal $S_0 = \text{Rp } 10.000.000$, Angsuran $a_1 = \text{Rp } 1.500.000$</td>
+                            <td class="px-4 py-3 text-slate-800">Berapakah <strong>Sisa Pinjaman Akhir Bulan 1 ($S_1$)</strong>?</td>
+                            <td class="px-4 py-3">
+                                <input type="text" id="k5_q6" class="cell-input border border-amber-300 bg-amber-50 rounded px-2 py-1 w-36 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="8500000">
+                                <div id="k5_q6_fb" class="text-xs mt-1 hidden"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="checkKasus5()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Cek Jawaban Kasus 5
+                </button>
+                <button onclick="togglePembahasan('pembahasan-5')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl transition text-sm flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Lihat Pembahasan
+                </button>
+            </div>
+
+            <div id="pembahasan-5" class="hidden mt-6 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-3">
+                <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-600"></span> Pembahasan Kasus 5 (Tantangan Anuitas):
+                </h4>
+                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                    <li><strong>No 1:</strong> $a_1 = A - b_1 = 1.500.000 - 300.000 = 1.200.000$.</li>
+                    <li><strong>No 2:</strong> Angsuran naik sebesar $(1+i)$, maka $a_2 = a_1 (1 + i) = 1.000.000 \times 1,05 = 1.050.000$.</li>
+                    <li><strong>No 3:</strong> $a_3 = a_2 (1 + i) = 1.050.000 \times 1,05 = 1.102.500$.</li>
+                    <li><strong>No 4:</strong> $b_1 = 3\% \times 10.000.000 = 300.000$.</li>
+                    <li><strong>No 5:</strong> $a_1 = A - b_1 = 1.800.000 - 300.000 = 1.500.000$.</li>
+                    <li><strong>No 6:</strong> $S_1 = S_0 - a_1 = 10.000.000 - 1.500.000 = 8.500.000$. (Pengurangan menggunakan Angsuran Pokok, BUKAN Anuitas!).</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Ringkasan Rumus -->
+    <div id="rumusModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    Ringkasan Rumus Matematika Keuangan SMA
+                </h3>
+                <button onclick="closeRumusModal()" class="text-slate-400 hover:text-slate-600 font-bold p-1">✕</button>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-700">
+                <!-- 1. Bunga Tunggal -->
+                <div class="bg-blue-50 p-3.5 rounded-xl border border-blue-100">
+                    <h4 class="font-bold text-blue-900 mb-1">1. Bunga Tunggal</h4>
+                    <p class="text-xs text-slate-600 mb-2">Bunga selalu dihitung dari modal awal yang tetap.</p>
+                    <div class="bg-white p-2 rounded border border-blue-200 font-mono text-xs space-y-1">
+                        <div>Bunga: <strong>$B = M_0 \times i \times t$</strong></div>
+                        <div>Total Modal Akhir: <strong>$M_t = M_0 + B = M_0(1 + i \cdot t)$</strong></div>
+                    </div>
+                </div>
+
+                <!-- 2. Bunga Majemuk -->
+                <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-100">
+                    <h4 class="font-bold text-emerald-900 mb-1">2. Bunga Majemuk</h4>
+                    <p class="text-xs text-slate-600 mb-2">Bunga berbunga (dihitung dari saldo awal periode berjalan).</p>
+                    <div class="bg-white p-2 rounded border border-emerald-200 font-mono text-xs space-y-1">
+                        <div>Saldo Akhir Periode $n$: <strong>$M_n = M_0 (1 + i)^n$</strong></div>
+                        <div>Bunga Periode $n$: <strong>$B_n = M_{n-1} \times i$</strong></div>
+                    </div>
+                </div>
+
+                <!-- 3. Anuitas & Angsuran -->
+                <div class="bg-indigo-50 p-3.5 rounded-xl border border-indigo-100">
+                    <h4 class="font-bold text-indigo-900 mb-1">3. Anuitas & Tabel Pelunasan (Amortisasi)</h4>
+                    <p class="text-xs text-slate-600 mb-2">Anuitas ($A$) adalah pembayaran tetap berkala yang mencakup bunga dan angsuran pokok.</p>
+                    <div class="bg-white p-2 rounded border border-indigo-200 font-mono text-xs space-y-1">
+                        <div>Anuitas: <strong>$A = a_n + b_n$</strong> (Angsuran Pokok + Bunga)</div>
+                        <div>Bunga Periode $n$: <strong>$b_n = S_{n-1} \times i$</strong></div>
+                        <div>Angsuran Pokok Periode $n$: <strong>$a_n = A - b_n$</strong></div>
+                        <div>Hubungan Angsuran: <strong>$a_n = a_1 (1 + i)^{n-1}$</strong></div>
+                        <div>Sisa Pinjaman Akhir: <strong>$S_n = S_{n-1} - a_n$</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 text-right">
+                <button onclick="closeRumusModal()" class="bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs hover:bg-slate-900 transition">Tutup Modal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            Aplikasi Quiz Interaktif Matematika Keuangan SMA &copy; 2026. Didesain untuk Pembelajaran Kelas XI & XII.
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Store Key Solutions & User Performance
+        const solutions = {
+            k1: {
+                k1_b1: 1500000,
+                k1_mt1: 6500000,
+                k1_b2: 2400000,
+                k1_mt2: 10400000,
+                k1_t3: 3,
+                k1_mt3: 13800000,
+                k1_i4: 8,
+                k1_b4: 2400000
+            },
+            k2: {
+                k2_b1: 1000000,
+                k2_m1: 11000000,
+                k2_m1_awal: 11000000,
+                k2_b2: 1100000,
+                k2_m2: 12100000,
+                k2_b3: 1210000,
+                k2_m3: 13310000,
+                k2_m3_awal: 13310000,
+                k2_b4: 1331000,
+                k2_m4: 14641000
+            },
+            k3: {
+                k3_b1: 400000,
+                k3_a1: 4852000,
+                k3_s1: 15148000,
+                k3_s1_awal: 15148000,
+                k3_b2: 302960,
+                k3_a2: 4949040,
+                k3_s2: 10198960,
+                k3_s2_awal: 10198960,
+                k3_b3: 203979,
+                k3_a3: 5048021,
+                k3_s4: 0
+            },
+            k4: {
+                k4_b1: 120000,
+                k4_a1: 3960266,
+                k4_s1: 8039734,
+                k4_s1_awal: 8039734,
+                k4_b2: 80397,
+                k4_a2: 3999869,
+                k4_s2: 4039865,
+                k4_s2_awal: 4039865,
+                k4_b3: 40399,
+                k4_a3: 4039865,
+                k4_s3: 0
+            },
+            k5: {
+                k5_q1: 1200000,
+                k5_q2: 1050000,
+                k5_q3: 1102500,
+                k5_q4: 300000,
+                k5_q5: 1500000,
+                k5_q6: 8500000
+            }
+        };
+
+        let userScores = { k1: 0, k2: 0, k3: 0, k4: 0, k5: 0 };
+
+        // Tab Switcher
+        function switchTab(kasusNum) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-brand-600', 'text-brand-600', 'font-bold', 'bg-white', 'shadow-sm');
+                btn.classList.add('border-transparent', 'text-slate-500', 'font-medium');
+            });
+
+            document.getElementById(`kasus-${kasusNum}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${kasusNum}`);
+            activeBtn.classList.add('border-brand-600', 'text-brand-600', 'font-bold', 'bg-white', 'shadow-sm');
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+        }
+
+        // Clean user input text (remove dots, commas, Rp spaces)
+        function cleanNumber(str) {
+            if (!str) return NaN;
+            let cleaned = str.toString().replace(/[^0-9.-]/g, '');
+            return parseFloat(cleaned);
+        }
+
+        // Generic Validation Engine
+        function evaluateCase(caseKey, scoreBadgeId, textColor) {
+            const caseSol = solutions[caseKey];
+            let correctCount = 0;
+            const totalCount = Object.keys(caseSol).length;
+
+            for (let id in caseSol) {
+                const inputEl = document.getElementById(id);
+                const fbEl = document.getElementById(`${id}_fb`);
+                const targetVal = caseSol[id];
+                const userVal = cleanNumber(inputEl.value);
+
+                // Allow small rounding tolerance for annuity calculations
+                const isCorrect = !isNaN(userVal) && Math.abs(userVal - targetVal) <= 2;
+
+                if (isCorrect) {
+                    correctCount++;
+                    inputEl.classList.remove('border-amber-300', 'bg-amber-50', 'border-red-500', 'bg-red-50');
+                    inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'font-bold', 'text-emerald-900');
+                    if (fbEl) {
+                        fbEl.classList.remove('hidden', 'text-red-600');
+                        fbEl.classList.add('text-emerald-600', 'font-semibold');
+                        fbEl.innerText = '✓ Benar';
+                    }
+                } else {
+                    inputEl.classList.remove('border-amber-300', 'bg-amber-50', 'border-emerald-500', 'bg-emerald-50');
+                    inputEl.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    if (fbEl) {
+                        fbEl.classList.remove('hidden', 'text-emerald-600');
+                        fbEl.classList.add('text-red-600', 'font-semibold');
+                        fbEl.innerText = `✗ Salah (Jawaban: ${targetVal.toLocaleString('id-ID')})`;
+                    }
+                }
+            }
+
+            userScores[caseKey] = correctCount;
+            document.getElementById(scoreBadgeId).innerHTML = `Terjawab: <span class="${textColor}">${correctCount}/${totalCount}</span>`;
+            updateTotalScore();
+        }
+
+        function checkKasus1() { evaluateCase('k1', 'score-k1', 'text-blue-600'); }
+        function checkKasus2() { evaluateCase('k2', 'score-k2', 'text-emerald-600'); }
+        function checkKasus3() { evaluateCase('k3', 'score-k3', 'text-indigo-600'); }
+        function checkKasus4() { evaluateCase('k4', 'score-k4', 'text-purple-600'); }
+        function checkKasus5() { evaluateCase('k5', 'score-k5', 'text-amber-600'); }
+
+        function updateTotalScore() {
+            let totalCorrect = 0;
+            let totalPossible = 0;
+
+            for (let c in solutions) {
+                totalPossible += Object.keys(solutions[c]).length;
+                totalCorrect += userScores[c];
+            }
+
+            document.getElementById('totalScore').innerText = `${totalCorrect} / ${totalPossible}`;
+        }
+
+        function togglePembahasan(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function openRumusModal() {
+            document.getElementById('rumusModal').classList.remove('hidden');
+        }
+
+        function closeRumusModal() {
+            document.getElementById('rumusModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
